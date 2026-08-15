@@ -1,0 +1,202 @@
+/* ── Resume Modal Styling ── */
+.resume-modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background: rgba(5, 8, 22, 0.85);
+  backdrop-filter: blur(8px);
+  z-index: 9999;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+  animation: fadeIn 0.3s ease;
+}
+
+.resume-modal-content {
+  background: #0d1127;
+  border: 1px solid rgba(0, 212, 255, 0.2);
+  border-radius: 16px;
+  width: 100%;
+  max-width: 850px;
+  max-height: 90vh;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6);
+  overflow: hidden;
+}
+
+.resume-modal-header {
+  padding: 16px 24px;
+  background: rgba(255, 255, 255, 0.03);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.resume-modal-header h3 {
+  font-size: 1.1rem;
+  color: var(--text-primary);
+  font-weight: 600;
+}
+
+.resume-modal-actions {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+
+.btn-print {
+  background: var(--gradient-primary);
+  color: #fff;
+  border: none;
+  padding: 8px 18px;
+  border-radius: 8px;
+  font-weight: 600;
+  font-size: 0.88rem;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.btn-print:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 15px rgba(0, 212, 255, 0.4);
+}
+
+.btn-close {
+  background: rgba(255, 255, 255, 0.1);
+  color: #fff;
+  border: none;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.btn-close:hover {
+  background: rgba(255, 45, 117, 0.8);
+}
+
+.resume-document {
+  padding: 32px 40px;
+  overflow-y: auto;
+  color: #e2e8f0;
+  font-family: 'Inter', sans-serif;
+  line-height: 1.6;
+}
+
+.resume-header {
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+.resume-header h1 {
+  font-size: 2rem;
+  letter-spacing: 1px;
+  color: #ffffff;
+  margin-bottom: 6px;
+  font-weight: 800;
+}
+
+.resume-contact, .resume-links {
+  font-size: 0.9rem;
+  color: #94a3b8;
+}
+
+.resume-contact a, .resume-links a {
+  color: #00d4ff;
+  text-decoration: none;
+}
+
+.resume-divider {
+  border: 0;
+  height: 1px;
+  background: rgba(255, 255, 255, 0.15);
+  margin: 16px 0 24px;
+}
+
+.resume-section {
+  margin-bottom: 24px;
+}
+
+.resume-section h2 {
+  font-size: 1.05rem;
+  letter-spacing: 1.5px;
+  color: #00d4ff;
+  border-bottom: 1px solid rgba(0, 212, 255, 0.3);
+  padding-bottom: 4px;
+  margin-bottom: 12px;
+  font-weight: 700;
+}
+
+.resume-section p {
+  font-size: 0.92rem;
+  color: #cbd5e1;
+}
+
+.resume-item {
+  margin-bottom: 14px;
+}
+
+.resume-item-header {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.95rem;
+  color: #f8fafc;
+  margin-bottom: 4px;
+}
+
+.resume-item-header span {
+  color: #94a3b8;
+  font-size: 0.85rem;
+}
+
+.resume-item ul, .resume-list {
+  padding-left: 20px;
+  margin-top: 4px;
+}
+
+.resume-item li, .resume-list li {
+  font-size: 0.9rem;
+  color: #cbd5e1;
+  margin-bottom: 4px;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: scale(0.98); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+/* Print Rules for pure clean paper format */
+@media print {
+  body * {
+    visibility: hidden;
+  }
+  #printable-resume, #printable-resume * {
+    visibility: visible;
+  }
+  #printable-resume {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    color: #000 !important;
+    background: #fff !important;
+    padding: 20px;
+  }
+  .resume-section h2 {
+    color: #000 !important;
+    border-bottom: 1px solid #000 !important;
+  }
+  .resume-contact, .resume-links, .resume-item-header span, .resume-section p, .resume-item li {
+    color: #333 !important;
+  }
+  .resume-contact a, .resume-links a {
+    color: #000 !important;
+  }
+}
