@@ -9,9 +9,11 @@ import Achievements from './components/Achievements'
 import Contact from './components/Contact'
 import Footer from './components/Footer'
 import Loader from './components/Loader'
+import ResumeModal from './components/ResumeModal'
 
 export default function App() {
   const [loading, setLoading] = useState(true)
+  const [isResumeOpen, setIsResumeOpen] = useState(false)
 
   useEffect(() => {
     // Loading screen
@@ -52,9 +54,9 @@ export default function App() {
   return (
     <>
       <Loader visible={loading} />
-      <Navbar />
+      <Navbar onOpenResume={() => setIsResumeOpen(true)} />
       <main>
-        <Hero />
+        <Hero onOpenResume={() => setIsResumeOpen(true)} />
         <About />
         <Skills />
         <Experience />
@@ -62,7 +64,8 @@ export default function App() {
         <Achievements />
         <Contact />
       </main>
-      <Footer />
+      <Footer onOpenResume={() => setIsResumeOpen(true)} />
+      <ResumeModal isOpen={isResumeOpen} onClose={() => setIsResumeOpen(false)} />
     </>
   )
 }
