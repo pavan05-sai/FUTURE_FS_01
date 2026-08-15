@@ -1,109 +1,75 @@
-import { useEffect, useRef, useState } from 'react'
 import './Skills.css'
 
 const skillCategories = [
   {
-    icon: '🖥️',
-    title: 'Programming Languages',
-    skills: [
-      { name: 'C', level: 75 },
-      { name: 'Java', level: 70 },
-      { name: 'Python', level: 65 },
-    ],
-  },
-  {
     icon: '🌐',
-    title: 'Web Technologies',
+    title: 'Web Development',
     skills: [
-      { name: 'HTML', level: 90 },
-      { name: 'CSS', level: 85 },
-      { name: 'JavaScript', level: 80 },
+      'HTML',
+      'CSS',
+      'JavaScript',
+      'React.js',
+      'Node.js',
+      'Express.js',
+      'MongoDB',
+      'MERN Stack',
     ],
   },
   {
-    icon: '⚙️',
-    title: 'Backend',
-    skills: [
-      { name: 'Node.js', level: 75 },
-      { name: 'Express.js', level: 70 },
-    ],
+    icon: '💻',
+    title: 'Programming Languages',
+    skills: ['Python', 'C', 'Java', 'JavaScript'],
   },
   {
-    icon: '🗄️',
-    title: 'Database',
-    skills: [
-      { name: 'SQL', level: 70 },
-      { name: 'DBMS', level: 65 },
-      { name: 'MongoDB', level: 70 },
-    ],
+    icon: '🛠️',
+    title: 'Tools & Databases',
+    skills: ['Git', 'GitHub', 'VS Code', 'SQL', 'MS Excel'],
   },
   {
     icon: '🧠',
-    title: 'Core Concepts',
+    title: 'Core CS Concepts',
     skills: [
-      { name: 'Data Structures & Algorithms', level: 65 },
-      { name: 'Problem Solving', level: 70 },
+      'Data Structures & Algorithms (DSA)',
+      'Operating Systems (OS)',
+      'Computer Networks (CN)',
+      'DBMS',
+      'Object-Oriented Programming (OOP)',
     ],
   },
   {
-    icon: '🔧',
-    title: 'Tools',
+    icon: '✨',
+    title: 'Soft Skills',
     skills: [
-      { name: 'Git', level: 75 },
-      { name: 'VS Code', level: 90 },
-      { name: 'MS Excel', level: 70 },
+      'Communication',
+      'Optimism',
+      'Multi-tasking',
+      'Team Building',
+      'Creativity',
     ],
   },
 ]
 
 export default function Skills() {
-  const [visible, setVisible] = useState(false)
-  const ref = useRef(null)
-
-  useEffect(() => {
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          setVisible(true)
-          observer.disconnect()
-        }
-      },
-      { threshold: 0.2 }
-    )
-
-    if (ref.current) observer.observe(ref.current)
-    return () => observer.disconnect()
-  }, [])
-
   return (
     <section className="skills" id="skills">
       <div className="container">
         <h2 className="section-title">Skills & Technologies</h2>
-        <p className="section-subtitle">Technologies I work with and continuously learn</p>
+        <p className="section-subtitle">
+          Key technologies, tools, and technical domain proficiencies
+        </p>
 
-        <div className="skills-grid reveal" ref={ref}>
+        <div className="skills-grid reveal">
           {skillCategories.map((cat, idx) => (
-            <div
-              className="skill-category glass-card"
-              key={idx}
-              style={{ animationDelay: `${idx * 0.1}s` }}
-            >
-              <div className="skill-category-icon">{cat.icon}</div>
-              <h3 className="skill-category-title">{cat.title}</h3>
-              <div className="skill-items">
+            <div className="skill-category glass-card" key={idx}>
+              <div className="skill-category-header">
+                <div className="skill-category-icon">{cat.icon}</div>
+                <h3 className="skill-category-title">{cat.title}</h3>
+              </div>
+              <div className="skill-chips">
                 {cat.skills.map((skill, i) => (
-                  <div className="skill-item" key={i}>
-                    <div className="skill-info">
-                      <span className="skill-name">{skill.name}</span>
-                      <span className="skill-level">{skill.level}%</span>
-                    </div>
-                    <div className="skill-bar">
-                      <div
-                        className="skill-bar-fill"
-                        style={{ width: visible ? `${skill.level}%` : '0%' }}
-                      />
-                    </div>
-                  </div>
+                  <span className="skill-chip" key={i}>
+                    {skill}
+                  </span>
                 ))}
               </div>
             </div>
