@@ -10,7 +10,7 @@ const roles = [
 
 const techIcons = ['⚛️', '🟨', '🟩', '🐍', '☕', '🗄️', '🌐', '🔧']
 
-export default function Hero() {
+export default function Hero({ onOpenResume }) {
   const canvasRef = useRef(null)
   const [displayText, setDisplayText] = useState('')
   const [roleIndex, setRoleIndex] = useState(0)
@@ -166,14 +166,9 @@ export default function Hero() {
           <button className="btn-primary" onClick={() => scrollTo('projects')}>
             🚀 View Projects
           </button>
-          <a
-            className="btn-secondary"
-            href="/resume.pdf"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            📄 Download Resume
-          </a>
+          <button className="btn-secondary" onClick={onOpenResume}>
+            📄 View & Download Resume
+          </button>
           <button className="btn-secondary" onClick={() => scrollTo('contact')}>
             ✉️ Contact Me
           </button>
