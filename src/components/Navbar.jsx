@@ -11,7 +11,7 @@ const navItems = [
   { label: 'Contact', href: '#contact' },
 ]
 
-export default function Navbar() {
+export default function Navbar({ onOpenResume }) {
   const [scrolled, setScrolled] = useState(false)
   const [scrollProgress, setScrollProgress] = useState(0)
   const [menuOpen, setMenuOpen] = useState(false)
@@ -78,6 +78,15 @@ export default function Navbar() {
               {item.label}
             </a>
           ))}
+          <button
+            className="nav-link nav-resume-btn"
+            onClick={() => {
+              setMenuOpen(false)
+              onOpenResume()
+            }}
+          >
+            📄 Resume
+          </button>
         </div>
       </div>
     </nav>
