@@ -2,17 +2,73 @@ import './Projects.css'
 
 const projects = [
   {
+    icon: '🤖',
+    title: 'GenAI-Powered Enterprise Compliance System',
+    description:
+      'An AI-driven enterprise platform utilizing xAI Grok API for automated regulatory compliance tracking, risk reporting, personalized learning roadmaps, and real-time AI assistance.',
+    features: [
+      'xAI Grok GenAI integration',
+      'Automated compliance reporting',
+      'Interactive AI chatbot',
+    ],
+    tech: ['Python', 'Flask', 'xAI Grok API', 'SQLite', 'React.js'],
+    github: 'https://github.com/pavan05-sai/GenAI-Powered-Enterprise-Compliance-System',
+    demo: '#',
+  },
+  {
+    icon: '📝',
+    title: 'Full-Stack Blog Platform',
+    description:
+      'A feature-rich full-stack blogging platform with JWT user authentication, protected routes, post CRUD operations, and responsive React UI.',
+    features: [
+      'JWT user authentication',
+      'Full CRUD post operations',
+      'RESTful API architecture',
+    ],
+    tech: ['React.js', 'Node.js', 'Express.js', 'MongoDB', 'Mongoose'],
+    github: 'https://github.com/pavan05-sai/Blog-Platform',
+    demo: '#',
+  },
+  {
+    icon: '🛍️',
+    title: 'ShopEZ – E-Commerce Platform',
+    description:
+      'A scalable full-stack e-commerce application featuring customer and seller portals, Redux Toolkit state management, analytics dashboard with Recharts, and file uploads.',
+    features: [
+      'Seller & Customer portals',
+      'Redux Toolkit state management',
+      'Analytics with Recharts',
+    ],
+    tech: ['MERN Stack', 'Redux Toolkit', 'Tailwind CSS', 'JWT', 'MongoDB'],
+    github: 'https://github.com/pavan05-sai/E-Commercem-Platform',
+    demo: '#',
+  },
+  {
+    icon: '📊',
+    title: 'Client Lead Management System',
+    description:
+      'A practical enterprise web solution developed during internship to manage sales leads, track client status pipelines, and visualize conversion metrics.',
+    features: [
+      'Lead pipeline tracking',
+      'Status reporting dashboard',
+      'Automated lead management',
+    ],
+    tech: ['React.js', 'Node.js', 'Express.js', 'MongoDB', 'REST API'],
+    github: 'https://github.com/pavan05-sai/Client-Lead-Management-System',
+    demo: '#',
+  },
+  {
     icon: '📚',
     title: 'Learning Recommendation System',
     description:
-      'A smart platform that recommends personalized learning resources based on user interests and goals.',
+      'A smart AI platform that recommends personalized academic roadmaps and learning resources based on student interests and goals.',
     features: [
       'Personalized recommendations',
       'Learning resource suggestions',
       'Interactive user interface',
     ],
-    tech: ['JavaScript', 'Node.js', 'MongoDB'],
-    github: '#',
+    tech: ['Python', 'Flask', 'SQLite', 'xAI Grok API'],
+    github: 'https://github.com/pavan05-sai',
     demo: '#',
   },
   {
@@ -26,7 +82,7 @@ const projects = [
       'Learning structure automation',
     ],
     tech: ['JavaScript', 'Node.js', 'Database'],
-    github: '#',
+    github: 'https://github.com/pavan05-sai',
     demo: '#',
   },
   {
@@ -40,7 +96,7 @@ const projects = [
       'Dashboard interface',
     ],
     tech: ['JavaScript', 'Node.js', 'API Integration'],
-    github: '#',
+    github: 'https://github.com/pavan05-sai',
     demo: '#',
   },
   {
@@ -54,7 +110,7 @@ const projects = [
       'Admin dashboard',
     ],
     tech: ['JavaScript', 'Node.js', 'Database'],
-    github: '#',
+    github: 'https://github.com/pavan05-sai',
     demo: '#',
   },
 ]
@@ -64,7 +120,7 @@ export default function Projects() {
     <section className="projects" id="projects">
       <div className="container">
         <h2 className="section-title">Projects</h2>
-        <p className="section-subtitle">Things I've built with passion and code</p>
+        <p className="section-subtitle">Real-world applications and innovative solutions built with passion</p>
 
         <div className="projects-grid">
           {projects.map((project, idx) => (
@@ -77,22 +133,36 @@ export default function Projects() {
 
               <div className="project-features">
                 {project.features.map((f, i) => (
-                  <span className="project-feature" key={i}>{f}</span>
+                  <span className="project-feature" key={i}>
+                    ✓ {f}
+                  </span>
                 ))}
               </div>
 
               <div className="project-footer">
                 <div className="project-tech">
                   {project.tech.map((t, i) => (
-                    <span className="project-tech-tag" key={i}>{t}</span>
+                    <span className="project-tech-tag" key={i}>
+                      {t}
+                    </span>
                   ))}
                 </div>
                 <div className="project-links">
-                  <a href={project.github} className="project-link github" target="_blank" rel="noopener noreferrer">
-                    ⟨/⟩ GitHub
+                  <a
+                    href={project.github}
+                    className="project-link github"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    ⟨/⟩ Code
                   </a>
-                  <a href={project.demo} className="project-link demo" target="_blank" rel="noopener noreferrer">
-                    🔗 Live Demo
+                  <a
+                    href={project.demo !== '#' ? project.demo : project.github}
+                    className="project-link demo"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    🔗 View
                   </a>
                 </div>
               </div>
